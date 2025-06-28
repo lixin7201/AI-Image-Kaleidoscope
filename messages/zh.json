@@ -113,7 +113,6 @@
   "AboutPage": {
     "title": "关于我们",
     "description": "MkSaaS 是一个使用最先进的技术栈构建的 AI SaaS 模板，它可以帮助你更快更好地构建你的 SaaS。如果你有任何问题，欢迎联系我。",
-    "subtitle": "了解更多关于我们的公司、使命和价值观",
     "authorName": "MkSaaS",
     "authorBio": "最好的 AI SaaS 模板",
     "introduction": "👋 你好，这里是 MkSaaS，一个使用最先进的技术栈构建的 AI SaaS 模板，它可以帮助你更快更好地构建你的 SaaS。如果你有任何问题，欢迎联系我。",
@@ -162,7 +161,8 @@
     }
   },
   "Newsletter": {
-    "title": "加入我们的社区",
+    "title": "邮件列表",
+    "subtitle": "加入我们的社区",
     "description": "订阅邮件列表，及时获取最新消息和更新",
     "form": {
       "email": "邮箱",
@@ -595,9 +595,9 @@
   },
   "HomePage": {
     "title": "MkSaaS",
-    "description": "使用 MkSaaS 在几天内轻松构建您的 AI SaaS",
+    "description": "使用 MkSaaS 在几天内轻松构建您的 AI SaaS 产品",
     "hero": {
-      "title": "使用 MkSaaS 轻松构建您的 AI SaaS",
+      "title": "使用 MkSaaS 轻松构建您的 AI SaaS 产品",
       "description": "MkSaaS 是构建 AI SaaS 的最佳模板，内置 AI、身份验证、全球支付、博客、文档、邮件订阅、SEO、多彩主题、丰富组件等。",
       "introduction": "介绍 MkSaaS 模板",
       "primary": "开始使用",
@@ -607,7 +607,8 @@
       "title": "您最爱公司都是我们的合作伙伴"
     },
     "integration": {
-      "title": "与您最喜欢的工具集成",
+      "title": "集成",
+      "subtitle": "与您最喜欢的工具集成",
       "description": "无缝连接流行的平台和服务，以增强您的工作流程。",
       "learnMore": "了解更多",
       "items": {
@@ -644,8 +645,9 @@
       "secondaryButton": "查看演示"
     },
     "features": {
-      "title": "您的 SaaS 产品功能",
-      "description": "请在详细介绍您的 SaaS 产品的特色功能的信息",
+      "title": "功能",
+      "subtitle": "您的 SaaS 产品功能",
+      "description": "请在这里介绍您的 SaaS 产品的特色功能的信息",
       "items": {
         "item-1": {
           "title": "产品特色功能一",
@@ -665,9 +667,19 @@
         }
       }
     },
-    "features5": {
-      "title": "您的 SaaS 产品功能",
-      "description": "请在详细介绍您的 SaaS 产品的特色功能的信息",
+    "features2": {
+      "title": "功能2",
+      "subtitle": "您的 SaaS 产品功能",
+      "description": "请在这里介绍您的 SaaS 产品的特色功能的信息",
+      "feature-1": "特色功能特点一",
+      "feature-2": "特色功能特点二",
+      "feature-3": "特色功能特点三",
+      "feature-4": "特色功能特点四"
+    },
+    "features3": {
+      "title": "功能3",
+      "subtitle": "您的 SaaS 产品功能",
+      "description": "请在这里介绍您的 SaaS 产品的特色功能的信息",
       "items": {
         "item-1": {
           "title": "产品特色功能一",
@@ -695,21 +707,14 @@
         }
       }
     },
-    "features3": {
-      "title": "产品特色功能",
-      "description": "请在详细介绍您的 SaaS 产品的特色功能的信息，尽可能详细，使其更吸引用户，提高落地页的转化率",
-      "feature-1": "特色功能特点一",
-      "feature-2": "特色功能特点二",
-      "feature-3": "特色功能特点三",
-      "feature-4": "特色功能特点四"
-    },
     "pricing": {
       "title": "价格",
+      "subtitle": "价格",
       "description": "选择最适合您的付费计划"
     },
     "faqs": {
       "title": "常见问题",
-      "description": "如果您有任何问题，请随时联系我们",
+      "subtitle": "如果您有任何问题，请随时联系我们",
       "items": {
         "item-1": {
           "question": "你们提供免费试用吗？",
@@ -735,7 +740,7 @@
     },
     "testimonials": {
       "title": "客户评价",
-      "description": "我们的客户对我们的评价",
+      "subtitle": "我们的客户对我们的评价",
       "items": {
         "item-1": {
           "name": "Jonathan Yombo",
@@ -812,7 +817,8 @@
       }
     },
     "stats": {
-      "title": "MkSaaS 相关的数字",
+      "title": "统计",
+      "subtitle": "MkSaaS 相关的数字",
       "description": "MkSaaS 可让您在几天内轻松构建您的 AI SaaS",
       "items": {
         "item-1": {
