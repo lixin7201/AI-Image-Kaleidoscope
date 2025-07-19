@@ -13,7 +13,7 @@ import {
 } from '@/components/ui/card';
 import { authClient } from '@/lib/auth-client';
 import { cn } from '@/lib/utils';
-import { uploadFileFromBrowser } from '@/storage';
+import { uploadFileFromBrowser } from '@/storage/client';
 import { User2Icon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
@@ -162,7 +162,7 @@ export function UpdateAvatarCard({ className }: UpdateAvatarCardProps) {
 
         <FormError message={error} />
       </CardContent>
-      <CardFooter className="mt-auto px-6 py-4 flex justify-between items-center bg-muted rounded-none">
+      <CardFooter className="mt-auto px-6 py-4 flex justify-between items-center bg-background rounded-none">
         <p className="text-sm text-muted-foreground">
           {t('avatar.recommendation')}
         </p>

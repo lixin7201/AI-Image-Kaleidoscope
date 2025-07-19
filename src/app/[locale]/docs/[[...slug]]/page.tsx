@@ -1,13 +1,13 @@
 import * as Preview from '@/components/docs';
-import { CustomMDXContent } from '@/components/shared/custom-mdx-content';
+import { getMDXComponents } from '@/components/docs/mdx-components';
 import {
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
 } from '@/components/ui/hover-card';
 import { LOCALES } from '@/i18n/routing';
-import { source } from '@/lib/docs/source';
 import { constructMetadata } from '@/lib/metadata';
+import { source } from '@/lib/source';
 import { getUrlWithLocale } from '@/lib/urls/urls';
 import Link from 'fumadocs-core/link';
 import {
@@ -16,16 +16,14 @@ import {
   DocsPage,
   DocsTitle,
 } from 'fumadocs-ui/page';
-import type { Metadata } from 'next';
 import type { Locale } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 
 export function generateStaticParams() {
-  const locales = LOCALES;
   const slugParams = source.generateParams();
-  const params = locales.flatMap((locale) =>
+  const params = LOCALES.flatMap((locale) =>
     slugParams.map((param) => ({
       locale,
       slug: param.slug,
@@ -89,6 +87,8 @@ export default async function DocPage({ params }: DocPageProps) {
 
   const preview = page.data.preview;
 
+  const MDX = page.data.body;
+
   return (
     <DocsPage
       toc={page.data.toc}
@@ -104,9 +104,8 @@ export default async function DocPage({ params }: DocPageProps) {
         {preview ? <PreviewRenderer preview={preview} /> : null}
 
         {/* MDX Content */}
-        <CustomMDXContent
-          code={page.data.body}
-          customComponents={{
+        <MDX
+          components={getMDXComponents({
             a: ({ href, ...props }: { href?: string; [key: string]: any }) => {
               const found = source.getPageByHref(href ?? '', {
                 dir: page.file.dirname,
@@ -135,8 +134,7 @@ export default async function DocPage({ params }: DocPageProps) {
                 </HoverCard>
               );
             },
-          }}
-          includeFumadocsComponents={true}
+          })}
         />
       </DocsBody>
     </DocsPage>
