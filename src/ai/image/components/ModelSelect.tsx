@@ -9,10 +9,12 @@ import {
 } from '@/components/ui/select';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
+import type { ComponentType } from 'react';
 import { imageHelpers } from '../lib/image-helpers';
 import type { ProviderTiming } from '../lib/image-types';
 import {
   FireworksIcon,
+  N8nIcon,
   OpenAIIcon,
   ReplicateIcon,
   falAILogo,
@@ -36,19 +38,21 @@ interface ModelSelectProps {
   modelId: string;
 }
 
-const PROVIDER_ICONS = {
+const PROVIDER_ICONS: Record<ProviderKey, ComponentType<{ size?: number }>> = {
   openai: OpenAIIcon,
   replicate: ReplicateIcon,
   fireworks: FireworksIcon,
   fal: falAILogo,
-} as const;
+  n8n: N8nIcon,
+};
 
-const PROVIDER_LINKS = {
-  openai: 'openai',
-  replicate: 'replicate',
-  fireworks: 'fireworks',
-  fal: 'fal',
-} as const;
+const PROVIDER_LINKS: Record<ProviderKey, string> = {
+  openai: 'https://sdk.vercel.ai/providers/ai-sdk-providers/openai',
+  replicate: 'https://sdk.vercel.ai/providers/ai-sdk-providers/replicate',
+  fireworks: 'https://sdk.vercel.ai/providers/ai-sdk-providers/fireworks',
+  fal: 'https://sdk.vercel.ai/providers/ai-sdk-providers/fal',
+  n8n: 'https://n8n.io/',
+};
 
 export function ModelSelect({
   label,
@@ -63,6 +67,7 @@ export function ModelSelect({
   modelId,
 }: ModelSelectProps) {
   const Icon = PROVIDER_ICONS[providerKey];
+  const providerLink = PROVIDER_LINKS[providerKey];
 
   return (
     <Card
@@ -75,10 +80,7 @@ export function ModelSelect({
             <div className="flex items-center gap-4">
               <Link
                 className="bg-primary hover:opacity-80 p-2 rounded-full"
-                href={
-                  'https://sdk.vercel.ai/providers/ai-sdk-providers/' +
-                  PROVIDER_LINKS[providerKey]
-                }
+                href={providerLink}
                 target="_blank"
               >
                 <div className="text-primary-foreground">
@@ -88,10 +90,7 @@ export function ModelSelect({
 
               <Link
                 className="hover:opacity-80"
-                href={
-                  'https://sdk.vercel.ai/providers/ai-sdk-providers/' +
-                  PROVIDER_LINKS[providerKey]
-                }
+                href={providerLink}
                 target="_blank"
               >
                 <h3 className="font-semibold text-lg">{label}</h3>

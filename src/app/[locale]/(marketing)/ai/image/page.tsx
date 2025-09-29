@@ -1,5 +1,4 @@
 import { ImagePlayground } from '@/ai/image/components/ImagePlayground';
-import { getRandomSuggestions } from '@/ai/image/lib/suggestions';
 import { constructMetadata } from '@/lib/metadata';
 import { getUrlWithLocale } from '@/lib/urls/urls';
 import { ImageIcon } from 'lucide-react';
@@ -37,9 +36,8 @@ export default async function AIImagePage() {
           </div>
         </div>
 
-        {/* Image Playground Component */}
-        <div className="max-w-6xl mx-auto">
-          <ImagePlayground suggestions={getRandomSuggestions(5)} />
+        <div className="max-w-4xl mx-auto">
+          <ImagePlayground />
         </div>
       </div>
     </div>

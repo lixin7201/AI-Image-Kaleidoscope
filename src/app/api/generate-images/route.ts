@@ -1,5 +1,6 @@
 import type { GenerateImageRequest } from '@/ai/image/lib/api-types';
 import type { ProviderKey } from '@/ai/image/lib/provider-config';
+import { triggerN8nImage } from '@/ai/image/providers/n8n';
 import { createFal } from '@ai-sdk/fal';
 import { fireworks } from '@ai-sdk/fireworks';
 import { openai } from '@ai-sdk/openai';
@@ -28,7 +29,9 @@ interface ProviderConfig {
   dimensionFormat: 'size' | 'aspectRatio';
 }
 
-const providerConfig: Record<ProviderKey, ProviderConfig> = {
+type AiProviderKey = Exclude<ProviderKey, 'n8n'>;
+
+const aiProviderConfig: Record<AiProviderKey, ProviderConfig> = {
   openai: {
     createImageModel: openai.image,
     dimensionFormat: 'size',
@@ -46,6 +49,9 @@ const providerConfig: Record<ProviderKey, ProviderConfig> = {
     dimensionFormat: 'size',
   },
 };
+
+const isAiProvider = (provider: ProviderKey): provider is AiProviderKey =>
+  provider in aiProviderConfig;
 
 const withTimeout = <T>(
   promise: Promise<T>,
@@ -65,13 +71,37 @@ export async function POST(req: NextRequest) {
     (await req.json()) as GenerateImageRequest;
 
   try {
-    if (!prompt || !provider || !modelId || !providerConfig[provider]) {
+    if (!prompt || !provider) {
       const error = 'Invalid request parameters';
       console.error(`${error} [requestId=${requestId}]`);
       return NextResponse.json({ error }, { status: 400 });
     }
 
-    const config = providerConfig[provider];
+    const requestStart = performance.now();
+
+    if (provider === 'n8n') {
+      const image = await triggerN8nImage(prompt);
+      console.log(
+        `Completed n8n image request [requestId=${requestId}, elapsed=${(
+          (performance.now() - requestStart) / 1000
+        ).toFixed(1)}s].`
+      );
+      return NextResponse.json({ provider, image }, { status: 200 });
+    }
+
+    if (!modelId) {
+      const error = 'Model ID is required for this provider';
+      console.error(`${error} [requestId=${requestId}, provider=${provider}]`);
+      return NextResponse.json({ error }, { status: 400 });
+    }
+
+    if (!isAiProvider(provider)) {
+      const error = `Unsupported provider: ${provider}`;
+      console.error(`${error} [requestId=${requestId}]`);
+      return NextResponse.json({ error }, { status: 400 });
+    }
+
+    const config = aiProviderConfig[provider];
     const startstamp = performance.now();
     const generatePromise = generateImage({
       model: config.createImageModel(modelId),

@@ -1,4 +1,4 @@
-export type ProviderKey = 'replicate' | 'openai' | 'fireworks' | 'fal';
+export type ProviderKey = 'replicate' | 'openai' | 'fireworks' | 'fal' | 'n8n';
 export type ModelMode = 'performance' | 'quality';
 
 export const PROVIDERS: Record<
@@ -76,6 +76,12 @@ export const PROVIDERS: Record<
       // 'fal-ai/stable-diffusion-3.5-large',
     ],
   },
+  n8n: {
+    displayName: 'n8n',
+    iconPath: '/provider-icons/n8n.svg',
+    color: 'from-rose-500 to-orange-500',
+    models: ['default'],
+  },
 };
 
 export const MODEL_CONFIGS: Record<ModelMode, Record<ProviderKey, string>> = {
@@ -84,12 +90,14 @@ export const MODEL_CONFIGS: Record<ModelMode, Record<ProviderKey, string>> = {
     openai: 'dall-e-3',
     fireworks: 'accounts/fireworks/models/flux-1-schnell-fp8',
     fal: 'fal-ai/flux/dev',
+    n8n: 'default',
   },
   quality: {
     replicate: 'stability-ai/stable-diffusion-3.5-large',
     openai: 'dall-e-3',
     fireworks: 'accounts/fireworks/models/flux-1-dev-fp8',
     fal: 'fal-ai/flux-pro/v1.1-ultra',
+    n8n: 'default',
   },
 };
 
@@ -98,6 +106,7 @@ export const PROVIDER_ORDER: ProviderKey[] = [
   'openai',
   'fireworks',
   'fal',
+  'n8n',
 ];
 
 export const initializeProviderRecord = <T>(defaultValue?: T) =>
